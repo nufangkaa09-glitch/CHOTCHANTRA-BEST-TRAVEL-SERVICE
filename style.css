@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Kanit:wght@300;400;600&display=swap');
+
+:root{
+  --gold:#d4af37;
+  --dark:#0b0b0b;
+  --glass:rgba(255,255,255,.08);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Kanit',sans-serif;
+  background:radial-gradient(circle at top,#1a1a1a,#000 60%);
+  color:#f5f5f5;
+}
+
+/* ===== NAV ===== */
+nav{
+  position:sticky;top:0;z-index:99;
+  backdrop-filter:blur(10px);
+  background:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.6));
+  padding:16px 40px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid rgba(212,175,55,.2);
+}
+nav h2{
+  margin:0;
+  font-family:'Playfair Display',serif;
+  letter-spacing:1px;
+}
+nav h2 span{display:block;font-size:11px;color:var(--gold);letter-spacing:2px}
+nav a{
+  color:#fff;margin-left:18px;text-decoration:none;
+  position:relative;padding-bottom:4px;
+}
+nav a::after{
+  content:"";position:absolute;left:0;bottom:0;width:0;height:2px;
+  background:var(--gold);transition:.3s;
+}
+nav a:hover::after{width:100%}
+
+/* ===== HERO ===== */
+.hero{
+  text-align:center;
+  padding:100px 20px 80px;
+  background:
+    linear-gradient(135deg,rgba(0,0,0,.7),rgba(0,0,0,.2)),
+    url("https://images.unsplash.com/photo-1518684079-0b53f36d5d8a?auto=format&fit=crop&w=1600&q=80") center/cover;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:46px;
+  color:var(--gold);
+  letter-spacing:2px;
+  text-shadow:0 0 20px rgba(212,175,55,.6);
+  animation:fadeUp 1s ease;
+}
+.hero p{color:#ddd;animation:fadeUp 1.4s ease}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:none}
+}
+
+/* ===== CAR GRID ===== */
+.car-section{
+  padding:60px 50px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:35px;
+}
+
+.car-card{
+  position:relative;
+  background:linear-gradient(180deg,#111,#000);
+  border-radius:18px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.6s cubic-bezier(.2,.8,.2,1);
+  border:1px solid rgba(212,175,55,.15);
+}
+.car-card::before{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent,rgba(212,175,55,.15),transparent);
+  opacity:0;transition:.6s;
+}
+.car-card:hover::before{opacity:1}
+.car-card:hover{
+  transform:translateY(-12px) scale(1.04);
+  box-shadow:
+    0 0 30px rgba(212,175,55,.35),
+    0 0 80px rgba(212,175,55,.15);
+}
+.car-card img{
+  width:100%;height:190px;object-fit:cover;
+  filter:brightness(.9);
+}
+.car-card h3{
+  text-align:center;
+  padding:14px;
+  font-weight:500;
+  letter-spacing:1px;
+}
+
+/* ===== POPUP (GLASS + LUX) ===== */
+.popup{
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.75);
+  backdrop-filter:blur(6px);
+  justify-content:center;align-items:center;
+  z-index:999;
+}
+.popup-box{
+  width:380px;
+  padding:22px;
+  border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(212,175,55,.3);
+  text-align:center;
+  box-shadow:
+    0 0 40px rgba(212,175,55,.4),
+    inset 0 0 30px rgba(212,175,55,.08);
+  animation:zoomIn .4s ease;
+}
+@keyframes zoomIn{
+  from{opacity:0;transform:scale(.85)}
+  to{opacity:1;transform:none}
+}
+.popup-box img{width:100%;border-radius:14px;margin-bottom:10px}
+.popup-box h2{
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  margin:10px 0;
+}
+.close{
+  position:absolute;top:10px;right:14px;
+  font-size:22px;cursor:pointer;color:#fff;
+}
+.btn{
+  display:inline-block;margin-top:14px;
+  padding:12px 26px;
+  background:linear-gradient(135deg,#f5d77a,#b8962e);
+  color:#000;text-decoration:none;
+  border-radius:30px;
+  font-weight:600;
+  letter-spacing:1px;
+  box-shadow:0 0 20px rgba(212,175,55,.6);
+  transition:.3s;
+}
+.btn:hover{transform:scale(1.05)}
+
+/* ===== CONTENT ===== */
+.content{
+  padding:80px 20px;
+  text-align:center;
+  max-width:900px;margin:auto;
+}
+.content h1{
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+}
+
+/* ===== BOOKING (PREMIUM FORM) ===== */
+.booking-box{
+  max-width:520px;
+  margin:60px auto;
+  padding:35px;
+  border-radius:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(212,175,55,.35);
+  box-shadow:0 0 40px rgba(212,175,55,.35);
+}
+.booking-box h2{
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  margin-bottom:20px;
+}
+.booking-box label{font-size:14px;color:#ddd}
+.booking-box input,
+.booking-box textarea{
+  width:100%;
+  padding:12px 14px;
+  margin:6px 0 14px;
+  border-radius:10px;
+  border:1px solid rgba(212,175,55,.3);
+  background:rgba(0,0,0,.5);
+  color:#fff;
+}
+.booking-box input:focus,
+.booking-box textarea:focus{
+  outline:none;
+  box-shadow:0 0 12px rgba(212,175,55,.6);
+}
+.booking-box button{
+  width:100%;
+  padding:14px;
+  border:none;border-radius:30px;
+  background:linear-gradient(135deg,#f5d77a,#b8962e);
+  color:#000;font-size:18px;
+  font-weight:700;letter-spacing:1px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(212,175,55,.7);
+}
+.back{text-align:center;margin-top:14px}
+.back a{color:var(--gold);text-decoration:none}
+
+/* ===== SMALL FX ===== */
+.glow{
+  animation:pulse 2.5s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 15px rgba(212,175,55,.4)}
+  50%{box-shadow:0 0 35px rgba(212,175,55,.8)}
+  100%{box-shadow:0 0 15px rgba(212,175,55,.4)}
+}
+/* CONTACT */
+.contact-section{
+  padding:60px 20px;
+  background:linear-gradient(135deg,#000,#1a1a1a);
+  text-align:center;
+}
+
+.contact-section h1{
+  color:#ff7a00;
+  margin-bottom:30px;
+  font-size:32px;
+}
+
+.contact-box{
+  max-width:600px;
+  margin:auto;
+  background:#111;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 0 25px rgba(255,122,0,.3);
+  line-height:1.8;
+}
+
+.contact-box p{
+  margin:8px 0;
+  font-size:16px;
+}

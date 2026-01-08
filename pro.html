@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Chotichantra Best Travel Service</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h2>โชติจันทรา<br><span>Chotichantra Best Travel Service</span></h2>
+  <div>
+    <a href="pro.html">หน้าหลัก</a>
+    <a href="about.html">เกี่ยวกับเรา</a>
+    <a href="booking.html">จองรถ</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>บริการรถเช่า รถตู้ รถบัส</h1>
+  <p>ปลอดภัย • มืออาชีพ • มั่นใจทุกการเดินทาง</p>
+</header>
+
+<section class="car-section" id="car-list"></section>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <span class="close" onclick="closePopup()">×</span>
+    <img id="p-img">
+    <h2 id="p-name"></h2>
+    <p><b>ที่นั่ง:</b> <span id="p-seat"></span></p>
+    <p><b>ราคา:</b> <span id="p-price"></span></p>
+    <p id="p-desc"></p>
+    <a href="booking.html" class="btn">ไปหน้าจองรถ</a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

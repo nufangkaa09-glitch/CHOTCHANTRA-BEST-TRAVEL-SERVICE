@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>จองรถ | โชติจันทรา</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <style>
+    body{
+      margin:0;
+      font-family: "Kanit", sans-serif;
+      background:#111;
+      color:#fff;
+    }
+
+    header{
+      background:#000;
+      padding:20px;
+      text-align:center;
+      border-bottom:3px solid #ff7a00;
+    }
+
+    header h1{
+      color:#ff7a00;
+      margin:0;
+    }
+
+    .container{
+      max-width:600px;
+      margin:40px auto;
+      background:#1c1c1c;
+      padding:30px;
+      border-radius:10px;
+      box-shadow:0 0 20px rgba(255,122,0,.3);
+    }
+
+    h2{
+      text-align:center;
+      color:#ff7a00;
+      margin-bottom:20px;
+    }
+
+    label{
+      display:block;
+      margin-top:15px;
+      margin-bottom:5px;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:10px;
+      border-radius:5px;
+      border:1px solid #444;
+      background:#222;
+      color:#fff;
+    }
+
+    input:focus, textarea:focus{
+      outline:none;
+      border-color:#ff7a00;
+    }
+
+    button{
+      margin-top:25px;
+      width:100%;
+      padding:12px;
+      background:#ff7a00;
+      border:none;
+      color:#000;
+      font-size:18px;
+      border-radius:5px;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    button:hover{
+      background:#ffa94d;
+    }
+
+    .back{
+      text-align:center;
+      margin-top:15px;
+    }
+
+    .back a{
+      color:#ff7a00;
+      text-decoration:none;
+    }
+
+    #status{
+      margin-top:15px;
+      text-align:center;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<header>
+  <h1>โชติจันทรา เบสท์ ทราเวล เซอร์วิส</h1>
+</header>
+
+<div class="container">
+  <h2>แบบฟอร์มจองรถ</h2>
+
+  <form id="booking-form">
+    <label>ชื่อ-นามสกุล</label>
+    <input type="text" name="Name" id="b-name" required>
+
+    <label>เบอร์โทรศัพท์</label>
+    <input type="text" name="Phone" id="b-phone" required>
+
+    <label>ประเภทรถ</label>
+    <input type="text" name="Car_Type" id="b-car" readonly>
+
+    <label>จำนวนผู้โดยสาร</label>
+    <!-- 🔴 แก้เป็น type=text เพราะข้อมูลเป็น "9–14 ที่นั่ง" -->
+    <input type="text" name="Passengers" id="b-seat" readonly>
+
+    <label>วันที่เริ่มต้นเดินทาง</label>
+    <input type="date" name="Start_Date" id="b-start" required>
+
+    <label>วันที่สิ้นสุดเดินทาง</label>
+    <input type="date" name="End_Date" id="b-end" required>
+
+    <label>รายละเอียดเส้นทาง</label>
+    <textarea name="Route_Details" id="b-note" rows="3"></textarea>
+
+    <button type="submit">ยืนยันการจอง</button>
+    <div id="status"></div>
+  </form>
+
+  <div class="back">
+    <a href="pro.html">← กลับหน้าหลัก</a>
+  </div>
+</div>
+
+<script>
+const BACKEND_URL =
+"https://script.google.com/macros/s/AKfycbzPjs9vl_5uZOlrgYgdKYg-S_0AprbZPm95KCGGm1Rp3UIa0iDxajV1y6AdI1sEYTjq/exec";
+
+// เติมข้อมูลจาก localStorage
+window.addEventListener("load", () => {
+  document.getElementById("b-car").value  = localStorage.getItem("car")  || "";
+  document.getElementById("b-seat").value = localStorage.getItem("seat") || "";
+});
+
+// ส่งฟอร์ม
+document.getElementById("booking-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const status = document.getElementById("status");
+  status.innerText = "กำลังส่งข้อมูล...";
+
+  const formData = new FormData(this);
+
+  try {
+    const res = await fetch(BACKEND_URL, { method:"POST", body:formData });
+    const result = await res.json();
+
+    if(result.status==="success"){
+      status.style.color="#00ff9c";
+      status.innerText="✅ จองสำเร็จ ข้อมูลถูกบันทึกแล้ว";
+      this.reset();
+    }else{
+      status.style.color="red";
+      status.innerText="❌ บันทึกไม่สำเร็จ : "+result.message;
+    }
+  } catch(err){
+    status.style.color="red";
+    status.innerText="🚫 เชื่อมต่อระบบไม่ได้";
+    console.error(err);
+  }
+});
+</script>
+
+</body>
+</html>
